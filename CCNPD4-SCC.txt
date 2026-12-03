@@ -1,0 +1,163 @@
+### SDWAN
+vmanage: 32897
+Cloud: 32902
+
+C:\Users\Administrator>ping 10.69.255.6
+
+Pinging 10.69.255.6 with 32 bytes of data:
+Request timed out.
+Reply from 10.69.255.6: bytes=32 time=3ms TTL=255
+Reply from 10.69.255.6: bytes=32 time=6ms TTL=255
+Reply from 10.69.255.6: bytes=32 time=4ms TTL=255
+
+!@cmd - static rtoute to vmanage mgmt ip
+route add 10.69.255.13 mask 255.255.255.255 10.69.255.6 -p 
+
+C:\Users\Administrator>ping 10.69.255.13
+
+Pinging 10.69.255.13 with 32 bytes of data:
+Reply from 10.69.255.13: bytes=32 time=5ms TTL=63
+Reply from 10.69.255.13: bytes=32 time=4ms TTL=63
+Reply from 10.69.255.13: bytes=32 time=5ms TTL=63
+Reply from 10.69.255.13: bytes=32 time=5ms TTL=63
+
+Ping statistics for 10.69.255.13:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 4ms, Maximum = 5ms, Average = 4ms
+	
+
+Rivan-vManage# request nms all status
+
+CISCO GUI
+https://10.69.255.13:8443/
+
+viptela
+-vmanage : cmanage
+-vbond
+
+
+32898 - Vsmart
+32899 - vbond 
+32900 - vedge L
+32903 - 
+32905 CSW L
+32906 CSW V
+32913
+
+crypto pki export rivanpki pem terminal
+
+request root-cert-chain install
+request csr upload
+request certificate install
+
+request vedge add chassis-num serial num
+
+
+-----BEGIN CERTIFICATE-----
+MIIDIDCCAgigAwIBAgIBATANBgkqhkiG9w0BAQsFADAhMR8wHQYDVQQDExZyb290
+Y2EuUklWQU5DT1JQLmxvY2FsMB4XDTI2MDExODE5MDIxMloXDTI5MDExNzE5MDIx
+MlowITEfMB0GA1UEAxMWcm9vdGNhLlJJVkFOQ09SUC5sb2NhbDCCASIwDQYJKoZI
+hvcNAQEBBQADggEPADCCAQoCggEBANHmliLVoDJpoP/QYY9BYNoM5nYmqHTiWrcz
+/edesixyK6l4a5e4sFVjFnUxf/+1ND4FIUE3zsDDJEtvmiziO+/ObM+e34uSvQKU
+UoLIsUC96LQ+uwSrcWlA+0EYb9x+uHj1+sKKFE1n2paWcWHYxyy4Fdg0h/8vV4jJ
+/yLvPrsI0Tp8HvZBMiNQmZihliNc9eiBToeWci3FkIbpoylOsih+Pt9gAjHisJpJ
+2mATA0xcz5dt0DHM49zyIYUm4/F8i/NehDi98RanANgBlFVHHdIrcikAtqKq2usg
+iTtxqfRDGfinEp7N2lQcflQmwkwrGrfpTC4FX5+QLtVRst//560CAwEAAaNjMGEw
+DwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAYYwHwYDVR0jBBgwFoAUWTJM
+3TFjBLb5mucfAOAjH+36gPQwHQYDVR0OBBYEFFkyTN0xYwS2+ZrnHwDgIx/t+oD0
+MA0GCSqGSIb3DQEBCwUAA4IBAQA3f/bSd3vrB6u5F6nKMufwPoxVkRAnrTba1Ss+
+jvnjJIZ0MbXnZdHaJyZM6Lof58HRE66Kg8sYeyd+VRHthSjR+rBGfqovUqm0mTeS
+4NdwngebSbP/zrZKNsu7o/dazfJOdnNBrSqrWKoDliwXdtfrwWbei6/swX4WBVEF
+EthIAgr2uvKKbKJleBk9j5spAz9JS9nAI2nJ0D/scFbpxcxHtjuNSypGxbvUA6E8
+CihCAdhQxaGsO00S598LTCgtQepq3A0o39ER1u7L2Qa19lZXKr7jVVs7MTJlnXZo
+dVb5NArbTAGGmpvcr8FdxjMN8LPBvD9a22GpnHUkZJxI1iah
+-----END CERTIFICATE-----
+
+Granted cert
+-----BEGIN CERTIFICATE-----
+MIIDuDCCAqCgAwIBAgIBBzANBgkqhkiG9w0BAQsFADAhMR8wHQYDVQQDExZyb290
+Y2EuUklWQU5DT1JQLmxvY2FsMB4XDTI2MTIwMzEyMzYwNVoXDTI3MTIwMzEyMzYw
+NVowgcgxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMREwDwYDVQQH
+EwhTYW4gSm9zZTESMBAGA1UECxMJUklWQU5DT1JQMRYwFAYDVQQKEw1DaXNjbyBT
+eXN0ZW1zMUEwPwYDVQQDEzh2ZWRnZS01ZjRiZTE3Yi04ZTZhLTQ2YWUtOTQ2Ny0z
+NWIyNmY1ZDU2OWEtMS52aXB0ZWxhLmNvbTEiMCAGCSqGSIb3DQEJARYTc3VwcG9y
+dEB2aXB0ZWxhLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKDZ
+HbxLY/sNb33mh0NkY1Empr2om9foe3QHOr8RCO2ID+ansVjgcSG+oCdNJDf0tFdL
+1ErfR5sKAbDe6PXkMdW8JP1V7wiIKZL/61hA65PkWDsu7Q9dqYF+P9EP1biclCgA
+iI0h4sZzGmRUHNlHnpVdXcCNOS27Bbma7TauPP9hSofWHgvS/FXzMPI598m5xdxf
+kocabypD0oMAMi/4fPZW376oo69a5K8RriLTO5MmonAM3kaXqXBeqk8NJJa7fTRm
+Eg+LPWM3TlvCjUVBDISvEmtir8ii85y0rGdeVdgu9aOqoTHW3Vh9BuuAMnPXPP41
+QFuZM+JFMepUVShw3esCAwEAAaNTMFEwDwYDVR0TAQH/BAUwAwEB/zAfBgNVHSME
+GDAWgBRZMkzdMWMEtvma5x8A4CMf7fqA9DAdBgNVHQ4EFgQUeQ5dIVNA4/yP5Nmd
+oCB5KKPDdbowDQYJKoZIhvcNAQELBQADggEBAC1g0DjKGn9iRcZCSM2AxI3v5sAw
+AJcoxwcFFU67J2BGB8te28TDIAcxlXOkrQnuU744epJWuj+84TW68OB5j53ECxUs
++jmq6mL2w61BAENz9LFuSXJDKVyI9nl+qLU6vilzQeYIROZy9acTnEZZMP9mipU7
+1bVsKyFhi/xjWqUHqzI4Do6Y8Ejk2LAegpwdZCEYOA4uaoiBOJPmbzzz4MVVvStA
+bHSCEMDFOoMwQNhFTd4LWK6p6ILIpz+ej3a0I750aWslWlGOytzMqTqZIpvylyrS
+dvXPaJVKrNNTnfF3O1DhLNrkkwwbTn3RwgXfzXn+uzh1huMenCn3xH+IKQE=
+-----END CERTIFICATE-----
+
+vshell
+cd /home/admin/pkicerts/
+/pkicerts$ dir
+/pkicerts$
+
+:wq
+
+request vedge add chassis-num 5f4be17b-8e6a-46ae-9467-35b26f5d569a serial-num 07
+
+
+
+
+#########################
+!@UTM-JP
+conf t
+ hostname UTM-JP
+ enable secret pass
+ service password-encryption
+ no logging cons
+ no ip domain lookup
+ line vty 0 14
+  transport input all
+  password pass
+  login local
+  exec-timeout 0 0
+ int g1
+  ip add 208.8.8.12  255.255.255.0
+  no shut
+ int g2
+  ip add 192.168.102.12 255.255.255.0
+  no shut
+ int g3
+  ip add 10.21.21.213 255.255.255.240
+  no shut
+ !
+ username admin privilege 15 secret pass
+ ip http server
+ ip http secure-server
+ ip http authentication local
+ ip route 0.0.0.0 0.0.0.0 208.8.8.2
+ end
+wr
+!
+
+
+
+
+
+
+###RESTCONF
+conf t 
+restconf
+end
+Protocol:https
+port:443
+encoding: json/xml
+
+
+####
+
+
+
+!@PH
